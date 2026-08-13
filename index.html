@@ -52,11 +52,11 @@
             border-radius: 8px;
             margin-bottom: 25px;
             display: grid;
-            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-columns: 1fr 2fr;
             gap: 15px;
         }
 
-        .student-info select, .student-info input {
+        .student-info select {
             width: 100%;
             padding: 8px;
             border: 1px solid #cbd5e1;
@@ -202,7 +202,7 @@
         <p style="margin: 5px 0 0; color: #64748b;"><strong>Parte 1: About Raphael</strong></p>
     </header>
 
-    <!-- Datos del Estudiante (Selección Dinámica) -->
+    <!-- Datos del Estudiante -->
     <div class="student-info">
         <div>
             <label><strong>Curso:</strong></label>
@@ -219,18 +219,16 @@
                 <option value="">-- Primero selecciona un curso --</option>
             </select>
         </div>
-        <div>
-            <label><strong>Fecha:</strong></label>
-            <input type="text" id="student-date" placeholder="DD/MM/AAAA">
-        </div>
     </div>
 
-    <!-- Reproductor de Audio -->
+    <!-- Reproductor de Audio Opciones de Ruta -->
     <div class="audio-player">
         <strong>🔊 Reproductor de Audio:</strong> Escucha con atenci&oacute;n el audio y responde las preguntas 1 a 12.
-        <audio controls>
+        <audio controls preload="auto">
             <source src="../../assets/audio/Listening_1_Ingles_5_basico_DIA_Monitoreo2026.mp3" type="audio/mpeg">
-            Tu navegador no soporta el elemento de audio.
+            <source src="assets/audio/Listening_1_Ingles_5_basico_DIA_Monitoreo2026.mp3" type="audio/mpeg">
+            <source src="Listening_1_Ingles_5_basico_DIA_Monitoreo2026.mp3" type="audio/mpeg">
+            Tu navegador no soporta la reproducci&oacute;n de audio.
         </audio>
     </div>
 
@@ -391,7 +389,7 @@
         "5thC": ["ABURTO FUENTEALBA IGNACIO ANDRÉS", "ÁGUILA MOSCOSO LÍA ISABELLA", "ALBORNOZ IBARRA LAURA ALEJANDRA", "ALEGRÍA RAMÍREZ JAVIERA IGNACIA", "APIOLAZA SCACCHI DIEGO ALEJANDRO", "BRANTE CATAFAU RAFAEL BAUTISTA", "BRUNAUD GALLARDO MARIA FERNANDA", "CADIU MELLA MAXIMILIANO IGNACIO", "CANTO MORAGA FELIPE", "CASTILLO MORALES VICENTE SALVADOR", "CASTRO CEPEDA RENATO", "CAVIERES PASMIÑO ROSARIO ISABEL", "CEPEDA PEDREROS CAMILO IGNACIO", "CONTRERAS CÁRDENAS JOSEFA IGNACIA", "CERDA OSSES RAFAEL ORLANDO", "CORTÉS JARA EMMA VALENTINA", "FECCI DUARTE GASPAR OLIVER", "FERNÁNDEZ SALINAS RAFAELA ANHAIS", "GARCÍA ANDRADE MAITE CELESTE", "GONZÁLEZ HERNÁNDEZ AGUSTINA PAZ", "GONZÁLEZ YÁÑEZ LUCIANO ALONSO", "HENRÍQUEZ LÓPEZ ANTONIO MIGUEL", "MORALES MORIS BERNARDO LEON", "MUÑOZ LEÓN MATILDE IGNACIA", "PAVEZ KNUST PEDRO ENRIQUE", "PIZARRO PAREDES ALONSO GABRIEL", "QUINTEROS MONDIGLIO LEONOR IGNACIA", "QUIROZ PÉREZ RAMIRO AGUSTÍN", "REYES BICHARA FRANCO FARID", "REYES CAÑAS JOAQUÍN ALEJANDRO", "RIQUELME ZÚÑIGA ISIDORA PAZ", "SALAZAR BELMAR AGUSTÍN ALONSO", "SANTOS ALVAREZ MIA SOPHIA", "TOBAR GONZÁLEZ FLORENCIA AYLIN", "VALENZUELA GONZÁLEZ GABRIEL IGNACIO", "VALLE FUENTES ELISA"]
     };
 
-    // Pauta Oficial (solo uso interno para calcular el puntaje)
+    // Pauta Oficial (solo cálculo interno de puntaje)
     const correctAnswers = {
         q1: "A", q2: "A", q3: "A", q4: "B",
         q5: "B", q6: "B", q7: "A", q8: "A",
@@ -446,13 +444,13 @@
 
             if (isCorrect) score++;
 
-            // Resaltar borde de la pregunta
+            // Resaltar borde de la tarjeta
             const card = document.getElementById(`card-${qKey}`);
             if (card) {
                 card.style.borderColor = isCorrect ? "var(--success-color)" : "var(--error-color)";
             }
 
-            // Fila de la tabla (solo indica si es correcta o incorrecta)
+            // Fila del reporte final
             const row = document.createElement('tr');
             row.innerHTML = `
                 <td><strong>Pregunta ${i}</strong></td>
