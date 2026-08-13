@@ -52,16 +52,18 @@
             border-radius: 8px;
             margin-bottom: 25px;
             display: grid;
-            grid-template-columns: 2fr 1fr;
+            grid-template-columns: 1fr 2fr 1fr;
             gap: 15px;
         }
 
-        .student-info input {
+        .student-info select, .student-info input {
             width: 100%;
             padding: 8px;
             border: 1px solid #cbd5e1;
             border-radius: 4px;
             box-sizing: border-box;
+            background-color: #ffffff;
+            font-size: 0.95rem;
         }
 
         .audio-player {
@@ -142,7 +144,7 @@
         .score-summary {
             text-align: center;
             background: #eef5f8;
-            padding: 15px;
+            padding: 20px;
             border-radius: 8px;
             margin-bottom: 20px;
         }
@@ -179,6 +181,12 @@
             font-weight: bold;
         }
 
+        @media (max-width: 768px) {
+            .student-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media print {
             body { background: white; padding: 0; }
             .container { box-shadow: none; max-width: 100%; }
@@ -194,11 +202,22 @@
         <p style="margin: 5px 0 0; color: #64748b;"><strong>Parte 1: About Raphael</strong></p>
     </header>
 
-    <!-- Datos del Estudiante -->
+    <!-- Datos del Estudiante (Selección Dinámica) -->
     <div class="student-info">
         <div>
-            <label><strong>Nombre del Estudiante:</strong></label>
-            <input type="text" id="student-name" placeholder="Escribe tu nombre completo">
+            <label><strong>Curso:</strong></label>
+            <select id="course-select" onchange="cargarEstudiantes()">
+                <option value="">-- Selecciona Curso --</option>
+                <option value="5thA">5° Básico A</option>
+                <option value="5thB">5° Básico B</option>
+                <option value="5thC">5° Básico C</option>
+            </select>
+        </div>
+        <div>
+            <label><strong>Estudiante:</strong></label>
+            <select id="student-select" disabled>
+                <option value="">-- Primero selecciona un curso --</option>
+            </select>
         </div>
         <div>
             <label><strong>Fecha:</strong></label>
@@ -346,7 +365,7 @@
         <div class="score-summary">
             <h2>📋 Reporte Final de Resultados</h2>
             <p id="student-report-name" style="margin: 5px 0; font-weight: bold;"></p>
-            <p id="score-text" style="font-size: 1.3rem; font-weight: bold; margin-top: 10px;"></p>
+            <p id="score-text" style="font-size: 1.4rem; font-weight: bold; margin-top: 10px; color: var(--primary-color);"></p>
         </div>
 
         <table class="report-table">
@@ -354,36 +373,66 @@
                 <tr>
                     <th>Pregunta</th>
                     <th>Tu Respuesta</th>
-                    <th>Respuesta Correcta</th>
                     <th>Estado</th>
                 </tr>
             </thead>
             <tbody id="report-table-body">
-                <!-- Se llena con JavaScript -->
+                <!-- Se llena dinámicamente -->
             </tbody>
         </table>
     </div>
 </div>
 
 <script>
-    // Pauta Oficial entregada
-    const correctAnswers = {
-        q1: "A",
-        q2: "A",
-        q3: "A",
-        q4: "B",
-        q5: "B",
-        q6: "B",
-        q7: "A",
-        q8: "A",
-        q9: "A",
-        q10: "C",
-        q11: "A",
-        q12: "C"
+    // Base de Datos de Estudiantes
+    const students = {
+        "5thA": ["ARANEDA SEPÚLVEDA MATÍAS SANTIAGO", "AYALA OLIVARES MÁXIMO ALONSO", "CAMPUSANO PÉREZ ISIDORA MONTSERRAT", "CANESSA VEGA BERNARDO FRANCISCO", "CARRASCO RAMÍREZ JAVIERA PAZ", "CHAMORRO SAN MARTÍN SEBASTIÁN FRANCISCO", "CORREA LEAL SANTIAGO LEÓN", "CUKIC LUENGO BRUNO EDUARDO", "ESPINOZA OLIVARES LUCAS ALEJANDRO", "FERNÁNDEZ ESCOBAR MARTÍN FELIPE", "FERNÁNDEZ RODRIGUEZ FERNANDA NICOLE", "GARNIER VELÁSQUEZ MAXIMILIANO LORENZO", "GARZON MACUER AMANDA SOFÍA", "GONZÁLEZ ARRIAGADA SOFÍA ISIDORA", "IBARRA BARRAZA DOMINGA PAZ", "JARAMILLO CANALES JULIETA ANTONIA", "JIMÉNEZ MONSALVES FERNANDA PAZ", "MACUADA GONZÁLEZ TOMÁS ALONSO", "MEZA MISTO FRANCISCA IGNACIA", "MUÑOZ OLIVOS SOFÍA ANTONIA", "NECULQUEO MURA JAVIER MATIAS", "OSORIO MUÑOZ LUCIANO", "PARRA ALIAGA AGUSTÍN CLEMENTE LEÓN", "RIQUELME CONTRERAS JULIETA ISADORA", "SALINAS SAAVEDRA EMILIANO IGNACIO", "SÁNCHEZ MORAGA NICOLÁS ARTURO", "SEISDEDOS CARVAJAL ANGELA GUADALUPE", "SEREY VALDES RENATO CLEMENTE", "SEYMOUR REYES TRINIDAD EMILIA", "VALLEJOS NAVARRO JOSEFA AGUSTINA", "VELOSO MUÑOZ ISABELLA AMARAL", "VERGARA FUENZALIDA JOAQUÍN IGNACIO", "VERGARA MARÍN DAMIÁN ALONSO", "VINES ZÚÑIGA DAMIÁN ALBERTO", "ZURITA BUSTOS ANTONIA INÉS"],
+        "5thB": ["ACUÑA ALARCÓN DOMINGO", "AGUILAR MENARES VALENTÍN IGNACIO", "ALLENDE GARAY ALFONSO ERNESTO", "ARA CAMPUSANO VALENTINA ANTONIA", "ARAYA ESCALONA JOSE MANUEL", "ÁVILA RAMÍREZ AMANDA", "BOBADILLA PONCE VICENTE IGNACIO", "CASTILLO CARVAJAL TRINIDAD PAZ", "CONTRERAS RAMOS AMANDA BELÉN", "DÍAZ CORTÉS NICOLÁS IGNACIO", "DURÁN FREZ FLORENCIA CATALINA", "FARÍAS VALENZUELA REBECCA ESPERANZA", "GARRIDO DONOSO AMANDA", "GÓMEZ BURGOS ROSARIO BELÉN", "GONZÁLEZ ESPINOZA ARANTZA MICAELA", "HOLZMANN CÁRCAMO ANTONIA IGNACIA", "LAZO DÍAZ RENATA ANDREA", "LÓPEZ OJEDA AGUSTÍN SANTIAGO", "MENESES MADARIAGA GASPAR BAUTISTA", "MORAGA MARTINEZ VICTORIA ESPERANZA", "MOSQUEIRA VALDIVIA CAMILO ANDRÉS", "ORMEÑO LACHR PEDRO JOAQUIN", "OSORNO ARRIAGADA AMANDA MARIANNE", "PARRA PIMENTEL CONSUELO EMILIA", "REYES MARCHANT EMILIANO BAUTISTA", "RIVERA SAAVEDRA DIEGO ANDRÉS", "ROMÁN PEÑA GUSTAVO EMILIO", "RUIZ GARCÍA SANTIAGO ALONSO", "RUZ REYES MATÍAS ALEJANDRO", "SARRIA ASTUDILLO EVA MAGDALENA", "TRUJILLO BURGOS SANTIAGO ALONSO", "URQUEJO CHACANO RAFAELA", "VALENZUELA GONZÁLEZ JOSÉ MIGUEL", "VÁSQUEZ TAPIA SOFÍA ANTONIA", "VILLANUEVA SIMON GASPAR ALBERTO", "ZAMORA TORRES FACUNDO AGUSTÍN"],
+        "5thC": ["ABURTO FUENTEALBA IGNACIO ANDRÉS", "ÁGUILA MOSCOSO LÍA ISABELLA", "ALBORNOZ IBARRA LAURA ALEJANDRA", "ALEGRÍA RAMÍREZ JAVIERA IGNACIA", "APIOLAZA SCACCHI DIEGO ALEJANDRO", "BRANTE CATAFAU RAFAEL BAUTISTA", "BRUNAUD GALLARDO MARIA FERNANDA", "CADIU MELLA MAXIMILIANO IGNACIO", "CANTO MORAGA FELIPE", "CASTILLO MORALES VICENTE SALVADOR", "CASTRO CEPEDA RENATO", "CAVIERES PASMIÑO ROSARIO ISABEL", "CEPEDA PEDREROS CAMILO IGNACIO", "CONTRERAS CÁRDENAS JOSEFA IGNACIA", "CERDA OSSES RAFAEL ORLANDO", "CORTÉS JARA EMMA VALENTINA", "FECCI DUARTE GASPAR OLIVER", "FERNÁNDEZ SALINAS RAFAELA ANHAIS", "GARCÍA ANDRADE MAITE CELESTE", "GONZÁLEZ HERNÁNDEZ AGUSTINA PAZ", "GONZÁLEZ YÁÑEZ LUCIANO ALONSO", "HENRÍQUEZ LÓPEZ ANTONIO MIGUEL", "MORALES MORIS BERNARDO LEON", "MUÑOZ LEÓN MATILDE IGNACIA", "PAVEZ KNUST PEDRO ENRIQUE", "PIZARRO PAREDES ALONSO GABRIEL", "QUINTEROS MONDIGLIO LEONOR IGNACIA", "QUIROZ PÉREZ RAMIRO AGUSTÍN", "REYES BICHARA FRANCO FARID", "REYES CAÑAS JOAQUÍN ALEJANDRO", "RIQUELME ZÚÑIGA ISIDORA PAZ", "SALAZAR BELMAR AGUSTÍN ALONSO", "SANTOS ALVAREZ MIA SOPHIA", "TOBAR GONZÁLEZ FLORENCIA AYLIN", "VALENZUELA GONZÁLEZ GABRIEL IGNACIO", "VALLE FUENTES ELISA"]
     };
 
+    // Pauta Oficial (solo uso interno para calcular el puntaje)
+    const correctAnswers = {
+        q1: "A", q2: "A", q3: "A", q4: "B",
+        q5: "B", q6: "B", q7: "A", q8: "A",
+        q9: "A", q10: "C", q11: "A", q12: "C"
+    };
+
+    // Cargar nombres según curso seleccionado
+    function cargarEstudiantes() {
+        const courseSelect = document.getElementById('course-select');
+        const studentSelect = document.getElementById('student-select');
+        const selectedCourse = courseSelect.value;
+
+        studentSelect.innerHTML = '<option value="">-- Selecciona tu Nombre --</option>';
+
+        if (selectedCourse && students[selectedCourse]) {
+            students[selectedCourse].forEach(student => {
+                const option = document.createElement('option');
+                option.value = student;
+                option.textContent = student;
+                studentSelect.appendChild(option);
+            });
+            studentSelect.disabled = false;
+        } else {
+            studentSelect.innerHTML = '<option value="">-- Primero selecciona un curso --</option>';
+            studentSelect.disabled = true;
+        }
+    }
+
+    // Evaluar y Generar Reporte de Aciertos
     function generarReporte() {
-        const studentName = document.getElementById('student-name').value.trim() || "Estudiante";
+        const courseSelect = document.getElementById('course-select');
+        const studentSelect = document.getElementById('student-select');
+
+        if (!courseSelect.value || !studentSelect.value) {
+            alert("Por favor selecciona tu curso y tu nombre antes de generar el reporte.");
+            return;
+        }
+
+        const courseText = courseSelect.options[courseSelect.selectedIndex].text;
+        const studentName = studentSelect.value;
+
         let score = 0;
         const total = 12;
         const tableBody = document.getElementById('report-table-body');
@@ -393,23 +442,21 @@
             const qKey = `q${i}`;
             const selectedRadio = document.querySelector(`input[name="${qKey}"]:checked`);
             const userChoice = selectedRadio ? selectedRadio.value : "Sin responder";
-            const correctChoice = correctAnswers[qKey];
-            const isCorrect = userChoice === correctChoice;
+            const isCorrect = userChoice === correctAnswers[qKey];
 
             if (isCorrect) score++;
 
-            // Resaltar tarjeta de pregunta
+            // Resaltar borde de la pregunta
             const card = document.getElementById(`card-${qKey}`);
             if (card) {
                 card.style.borderColor = isCorrect ? "var(--success-color)" : "var(--error-color)";
             }
 
-            // Construir fila del reporte
+            // Fila de la tabla (solo indica si es correcta o incorrecta)
             const row = document.createElement('tr');
             row.innerHTML = `
                 <td><strong>Pregunta ${i}</strong></td>
                 <td>${userChoice}</td>
-                <td><strong>${correctChoice}</strong></td>
                 <td class="${isCorrect ? 'status-correct' : 'status-incorrect'}">
                     ${isCorrect ? '✅ Correcta' : '❌ Incorrecta'}
                 </td>
@@ -417,10 +464,9 @@
             tableBody.appendChild(row);
         }
 
-        // Calcular porcentaje y mostrar reporte
         const percentage = Math.round((score / total) * 100);
-        document.getElementById('student-report-name').innerText = `Estudiante: ${studentName}`;
-        document.getElementById('score-text').innerText = `Puntaje Obtendio: ${score} / ${total} (${percentage}% de logro)`;
+        document.getElementById('student-report-name').innerText = `Estudiante: ${studentName} | Curso: ${courseText}`;
+        document.getElementById('score-text').innerText = `Cantidad de Aciertos: ${score} de ${total} (${percentage}% de logro)`;
 
         const reportContainer = document.getElementById('reporte-container');
         reportContainer.style.display = 'block';
