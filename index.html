@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listening 5° Básico - Parte 1: Raphael</title>
+    <title>Listening 5° Básico - Parte 1 & Actividad 5: Gap-Fill</title>
     <style>
         :root {
             --primary-color: #1b4965;
@@ -44,6 +44,15 @@
             margin: 0;
             color: var(--primary-color);
             font-size: 1.8rem;
+        }
+
+        .section-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 30px 0 15px 0;
+            font-size: 1.1rem;
         }
 
         .student-info {
@@ -111,6 +120,32 @@
 
         .options input[type="radio"] {
             margin-right: 10px;
+        }
+
+        /* Gap-fill Styles */
+        .gap-sentence {
+            font-size: 1.05rem;
+            line-height: 2.2rem;
+            margin: 10px 0;
+        }
+
+        .gap-input {
+            border: none;
+            border-bottom: 2px solid var(--primary-color);
+            background: #f1f5f9;
+            padding: 4px 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            width: 150px;
+            text-align: center;
+            border-radius: 4px 4px 0 0;
+            outline: none;
+        }
+
+        .gap-input:focus {
+            background: #e2e8f0;
+            border-bottom-color: var(--secondary-color);
         }
 
         .btn-submit {
@@ -199,7 +234,7 @@
 <div class="container">
     <header>
         <h1>🎧 Evaluaci&oacute;n de Listening - 5&deg; B&aacute;sico</h1>
-        <p style="margin: 5px 0 0; color: #64748b;"><strong>Parte 1: About Raphael</strong></p>
+        <p style="margin: 5px 0 0; color: #64748b;"><strong>Parte 1 &amp; Actividad 5: About Raphael</strong></p>
     </header>
 
     <!-- Datos del Estudiante -->
@@ -221,19 +256,22 @@
         </div>
     </div>
 
-    <!-- Reproductor de Audio Opciones de Ruta -->
+    <!-- Reproductor de Audio (Conlace Raw de GitHub) -->
     <div class="audio-player">
-        <strong>🔊 Reproductor de Audio:</strong> Escucha con atenci&oacute;n el audio y responde las preguntas 1 a 12.
+        <strong>🔊 Reproductor de Audio:</strong> Escucha con atenci&oacute;n el audio para responder las secciones.
         <audio controls preload="auto">
+            <!-- URL directa ejecutable desde GitHub -->
+            <source src="https://raw.githubusercontent.com/alvarocontreras-spec/Listening-IV-5th-grade/b4a031083905b4173807f8d361bfe66c111bf0eb/Listening_1_Ingles_5_basico_DIA_Monitoreo2026%20(mp3cut.net).mp3" type="audio/mpeg">
             <source src="../../assets/audio/Listening_1_Ingles_5_basico_DIA_Monitoreo2026.mp3" type="audio/mpeg">
-            <source src="assets/audio/Listening_1_Ingles_5_basico_DIA_Monitoreo2026.mp3" type="audio/mpeg">
-            <source src="Listening_1_Ingles_5_basico_DIA_Monitoreo2026.mp3" type="audio/mpeg">
-            Tu navegador no soporta la reproducci&oacute;n de audio.
+            Tu navegador no soporta el elemento de audio.
         </audio>
     </div>
 
-    <!-- CUESTIONARIO -->
     <form id="quiz-form">
+        <!-- SECCIÓN 1: ALTERNATIVAS MULTIPLES -->
+        <div class="section-header">
+            <strong>PARTE 1: Multiple Choice Questions (1 - 12)</strong>
+        </div>
 
         <!-- Q1 (A) -->
         <div class="question-card" id="card-q1">
@@ -355,6 +393,52 @@
             </div>
         </div>
 
+        <!-- SECCIÓN 2: ACTIVIDAD 5 GAP-FILL (DICTADO) -->
+        <div class="section-header">
+            <strong>ACTIVIDAD 5: GAP-FILL (Dictation)</strong><br>
+            <small style="font-weight: normal;">Objetivo: Comprensi&oacute;n auditiva y ortograf&iacute;a. Escucha el audio nuevamente y completa las frases con la palabra que falta:</small>
+        </div>
+
+        <!-- Gap-Fill 1 -->
+        <div class="question-card" id="card-gf1">
+            <div class="question-title">Ejercicio 1</div>
+            <p class="gap-sentence">
+                My school is next to the <input type="text" id="gf1" class="gap-input" placeholder="palabra" autocomplete="off">.
+            </p>
+        </div>
+
+        <!-- Gap-Fill 2 -->
+        <div class="question-card" id="card-gf2">
+            <div class="question-title">Ejercicio 2</div>
+            <p class="gap-sentence">
+                I am not very good with <input type="text" id="gf2" class="gap-input" placeholder="palabra" autocomplete="off">.
+            </p>
+        </div>
+
+        <!-- Gap-Fill 3 -->
+        <div class="question-card" id="card-gf3">
+            <div class="question-title">Ejercicio 3</div>
+            <p class="gap-sentence">
+                In music class, they never play <input type="text" id="gf3" class="gap-input" placeholder="palabra" autocomplete="off"> songs.
+            </p>
+        </div>
+
+        <!-- Gap-Fill 4 -->
+        <div class="question-card" id="card-gf4">
+            <div class="question-title">Ejercicio 4</div>
+            <p class="gap-sentence">
+                Reading makes me feel <input type="text" id="gf4" class="gap-input" placeholder="palabra" autocomplete="off">.
+            </p>
+        </div>
+
+        <!-- Gap-Fill 5 -->
+        <div class="question-card" id="card-gf5">
+            <div class="question-title">Ejercicio 5</div>
+            <p class="gap-sentence">
+                My favorite place in the school is the <input type="text" id="gf5" class="gap-input" placeholder="palabra" autocomplete="off">.
+            </p>
+        </div>
+
         <button type="button" class="btn-submit" onclick="generarReporte()">📊 Finalizar y Generar Reporte Final</button>
     </form>
 
@@ -369,7 +453,7 @@
         <table class="report-table">
             <thead>
                 <tr>
-                    <th>Pregunta</th>
+                    <th>Actividad / Item</th>
                     <th>Tu Respuesta</th>
                     <th>Estado</th>
                 </tr>
@@ -389,11 +473,20 @@
         "5thC": ["ABURTO FUENTEALBA IGNACIO ANDRÉS", "ÁGUILA MOSCOSO LÍA ISABELLA", "ALBORNOZ IBARRA LAURA ALEJANDRA", "ALEGRÍA RAMÍREZ JAVIERA IGNACIA", "APIOLAZA SCACCHI DIEGO ALEJANDRO", "BRANTE CATAFAU RAFAEL BAUTISTA", "BRUNAUD GALLARDO MARIA FERNANDA", "CADIU MELLA MAXIMILIANO IGNACIO", "CANTO MORAGA FELIPE", "CASTILLO MORALES VICENTE SALVADOR", "CASTRO CEPEDA RENATO", "CAVIERES PASMIÑO ROSARIO ISABEL", "CEPEDA PEDREROS CAMILO IGNACIO", "CONTRERAS CÁRDENAS JOSEFA IGNACIA", "CERDA OSSES RAFAEL ORLANDO", "CORTÉS JARA EMMA VALENTINA", "FECCI DUARTE GASPAR OLIVER", "FERNÁNDEZ SALINAS RAFAELA ANHAIS", "GARCÍA ANDRADE MAITE CELESTE", "GONZÁLEZ HERNÁNDEZ AGUSTINA PAZ", "GONZÁLEZ YÁÑEZ LUCIANO ALONSO", "HENRÍQUEZ LÓPEZ ANTONIO MIGUEL", "MORALES MORIS BERNARDO LEON", "MUÑOZ LEÓN MATILDE IGNACIA", "PAVEZ KNUST PEDRO ENRIQUE", "PIZARRO PAREDES ALONSO GABRIEL", "QUINTEROS MONDIGLIO LEONOR IGNACIA", "QUIROZ PÉREZ RAMIRO AGUSTÍN", "REYES BICHARA FRANCO FARID", "REYES CAÑAS JOAQUÍN ALEJANDRO", "RIQUELME ZÚÑIGA ISIDORA PAZ", "SALAZAR BELMAR AGUSTÍN ALONSO", "SANTOS ALVAREZ MIA SOPHIA", "TOBAR GONZÁLEZ FLORENCIA AYLIN", "VALENZUELA GONZÁLEZ GABRIEL IGNACIO", "VALLE FUENTES ELISA"]
     };
 
-    // Pauta Oficial (solo cálculo interno de puntaje)
-    const correctAnswers = {
+    // Respuestas Parte 1 (Alternativas)
+    const mcAnswers = {
         q1: "A", q2: "A", q3: "A", q4: "B",
         q5: "B", q6: "B", q7: "A", q8: "A",
         q9: "A", q10: "C", q11: "A", q12: "C"
+    };
+
+    // Respuestas Actividad 5 (Gap-Fill)
+    const gapAnswers = {
+        gf1: "park",
+        gf2: "numbers",
+        gf3: "rock",
+        gf4: "happy",
+        gf5: "library"
     };
 
     // Cargar nombres según curso seleccionado
@@ -418,7 +511,7 @@
         }
     }
 
-    // Evaluar y Generar Reporte de Aciertos
+    // Evaluar y Generar Reporte
     function generarReporte() {
         const courseSelect = document.getElementById('course-select');
         const studentSelect = document.getElementById('student-select');
@@ -432,28 +525,30 @@
         const studentName = studentSelect.value;
 
         let score = 0;
-        const total = 12;
+        const totalMC = 12;
+        const totalGap = 5;
+        const totalAll = totalMC + totalGap;
+
         const tableBody = document.getElementById('report-table-body');
         tableBody.innerHTML = "";
 
-        for (let i = 1; i <= total; i++) {
+        // EVALUAR PARTE 1: MULTIPLE CHOICE
+        for (let i = 1; i <= totalMC; i++) {
             const qKey = `q${i}`;
             const selectedRadio = document.querySelector(`input[name="${qKey}"]:checked`);
             const userChoice = selectedRadio ? selectedRadio.value : "Sin responder";
-            const isCorrect = userChoice === correctAnswers[qKey];
+            const isCorrect = userChoice === mcAnswers[qKey];
 
             if (isCorrect) score++;
 
-            // Resaltar borde de la tarjeta
             const card = document.getElementById(`card-${qKey}`);
             if (card) {
                 card.style.borderColor = isCorrect ? "var(--success-color)" : "var(--error-color)";
             }
 
-            // Fila del reporte final
             const row = document.createElement('tr');
             row.innerHTML = `
-                <td><strong>Pregunta ${i}</strong></td>
+                <td><strong>Pregunta ${i} (Alternativa)</strong></td>
                 <td>${userChoice}</td>
                 <td class="${isCorrect ? 'status-correct' : 'status-incorrect'}">
                     ${isCorrect ? '✅ Correcta' : '❌ Incorrecta'}
@@ -462,9 +557,36 @@
             tableBody.appendChild(row);
         }
 
-        const percentage = Math.round((score / total) * 100);
+        // EVALUAR ACTIVIDAD 5: GAP-FILL
+        for (let i = 1; i <= totalGap; i++) {
+            const gfKey = `gf${i}`;
+            const inputElem = document.getElementById(gfKey);
+            const userText = inputElem ? inputElem.value.trim().toLowerCase() : "";
+            const expectedText = gapAnswers[gfKey];
+            const isCorrect = userText === expectedText;
+
+            if (isCorrect) score++;
+
+            const card = document.getElementById(`card-${gfKey}`);
+            if (card) {
+                card.style.borderColor = isCorrect ? "var(--success-color)" : "var(--error-color)";
+            }
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>Actividad 5 - Ejercicio ${i} (Dictado)</strong></td>
+                <td>${userText !== "" ? userText : "Sin responder"}</td>
+                <td class="${isCorrect ? 'status-correct' : 'status-incorrect'}">
+                    ${isCorrect ? '✅ Correcta' : '❌ Incorrecta'}
+                </td>
+            `;
+            tableBody.appendChild(row);
+        }
+
+        // MOSTRAR TOTAL DE ACIERTOS
+        const percentage = Math.round((score / totalAll) * 100);
         document.getElementById('student-report-name').innerText = `Estudiante: ${studentName} | Curso: ${courseText}`;
-        document.getElementById('score-text').innerText = `Cantidad de Aciertos: ${score} de ${total} (${percentage}% de logro)`;
+        document.getElementById('score-text').innerText = `Cantidad de Aciertos: ${score} de ${totalAll} (${percentage}% de logro)`;
 
         const reportContainer = document.getElementById('reporte-container');
         reportContainer.style.display = 'block';
