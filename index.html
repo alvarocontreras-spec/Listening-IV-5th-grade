@@ -1,5 +1,357 @@
-https://github.com/new
-- Nombre: english-listening-tasks-5basico
-- Descripción: Collection of CEFR-aligned listening tasks for 5° básico
-- Public (para compartir con colegas)
-- Click "Create repository"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listening 1: About Raphael | English 5° Básico</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #319795;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-title h1 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+
+        .header-title p {
+            margin: 5px 0 0 0;
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .audio-section {
+            background-color: #ebf8ff;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .audio-section h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .section-box {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+
+        .task-instruction {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 15px;
+        }
+
+        /* Form Controls & Inputs */
+        input[type="text"], select {
+            width: 100%;
+            padding: 8px 12px;
+            margin: 5px 0 15px 0;
+            box-sizing: border-box;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .inline-input {
+            width: auto;
+            display: inline-block;
+            border-bottom: 2px solid var(--secondary-color);
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            border-radius: 0;
+            padding: 2px 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #edf2f7;
+            color: var(--primary-color);
+        }
+
+        .mc-options label {
+            display: block;
+            margin: 6px 0;
+            cursor: pointer;
+        }
+
+        /* Details / Collapsible */
+        details {
+            background-color: #f7fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 20px;
+        }
+
+        summary {
+            font-weight: bold;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Print Styles */
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; }
+            .audio-section, details { display: none; }
+            input[type="text"] { border-bottom: 1px solid #000; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="header-title">
+            <h1>🎧 Listening Task: About Raphael</h1>
+            <p><strong>Colegio San Ignacio Alonso de Ovalle</strong> | English 5° Básico</p>
+        </div>
+        <span class="badge">CEFR A2</span>
+    </header>
+
+    <!-- Student Metadata -->
+    <div class="section-box" style="background-color: #faf5ff; border-color: #e9d8fd;">
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+            <div style="flex: 2; min-width: 200px;">
+                <label><strong>Student's Name:</strong></label>
+                <input type="text" placeholder="Write your full name here...">
+            </div>
+            <div style="flex: 1; min-width: 100px;">
+                <label><strong>Date:</strong></label>
+                <input type="text" placeholder="DD/MM/YYYY">
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Player Section -->
+    <div class="audio-section">
+        <h3>🔊 Audio Track</h3>
+        <p>Listen carefully to the audio text. You can listen to it up to two times.</p>
+        <audio controls>
+            <source src="../../assets/audio/Listening_1_Ingles_5_basico_DIA_Monitoreo2026.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <!-- PRE-LISTENING -->
+    <div class="section-box">
+        <h2 class="section-title">1. Pre-Listening: Vocabulary Match</h2>
+        <p class="task-instruction">Match each word on the left with its correct definition by writing the number (1-4):</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Word</th>
+                    <th>Match</th>
+                    <th>Definition</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Park</strong></td>
+                    <td style="width: 80px; text-align: center;"><input type="text" style="width: 50px; text-align: center;"></td>
+                    <td>A place with books where you can read quietly.</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Library</strong></td>
+                    <td style="text-align: center;"><input type="text" style="width: 50px; text-align: center;"></td>
+                    <td>An outdoor green area next to the school.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Science</strong></td>
+                    <td style="text-align: center;"><input type="text" style="width: 50px; text-align: center;"></td>
+                    <td>A genre of energetic music with electric guitars.</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Rock songs</strong></td>
+                    <td style="text-align: center;"><input type="text" style="width: 50px; text-align: center;"></td>
+                    <td>School subject where you study nature and experiments.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- WHILE-LISTENING: Part 1 -->
+    <div class="section-box">
+        <h2 class="section-title">2. While-Listening: True or False</h2>
+        <p class="task-instruction">Select True or False for each statement based on what you hear:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Statement</th>
+                    <th style="width: 100px; text-align: center;">True</th>
+                    <th style="width: 100px; text-align: center;">False</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1. Raphael is 14 years old.</td>
+                    <td style="text-align: center;"><input type="radio" name="tf1" value="T"></td>
+                    <td style="text-align: center;"><input type="radio" name="tf1" value="F"></td>
+                </tr>
+                <tr>
+                    <td>2. His school is located next to a hospital.</td>
+                    <td style="text-align: center;"><input type="radio" name="tf2" value="T"></td>
+                    <td style="text-align: center;"><input type="radio" name="tf2" value="F"></td>
+                </tr>
+                <tr>
+                    <td>3. He dislikes math because he isn't good with numbers.</td>
+                    <td style="text-align: center;"><input type="radio" name="tf3" value="T"></td>
+                    <td style="text-align: center;"><input type="radio" name="tf3" value="F"></td>
+                </tr>
+                <tr>
+                    <td>4. He doesn't like music class because it is too loud.</td>
+                    <td style="text-align: center;"><input type="radio" name="tf4" value="T"></td>
+                    <td style="text-align: center;"><input type="radio" name="tf4" value="F"></td>
+                </tr>
+                <tr>
+                    <td>5. The school library is Raphael's favorite place.</td>
+                    <td style="text-align: center;"><input type="radio" name="tf5" value="T"></td>
+                    <td style="text-align: center;"><input type="radio" name="tf5" value="F"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- WHILE-LISTENING: Part 2 -->
+    <div class="section-box">
+        <h2 class="section-title">3. While-Listening: Multiple Choice</h2>
+        <p class="task-instruction">Choose the correct answer (A, B, or C):</p>
+
+        <div style="margin-bottom: 15px;">
+            <p><strong>1. Why does Raphael love reading?</strong></p>
+            <div class="mc-options">
+                <label><input type="radio" name="mc1"> A) It helps him pass exams.</label>
+                <label><input type="radio" name="mc1"> B) It makes him happy.</label>
+                <label><input type="radio" name="mc1"> C) His teacher told him to do it.</label>
+            </div>
+        </div>
+
+        <div>
+            <p><strong>2. What does Raphael think about his science teacher?</strong></p>
+            <div class="mc-options">
+                <label><input type="radio" name="mc2"> A) The teacher is strict.</label>
+                <label><input type="radio" name="mc2"> B) The teacher is quiet.</label>
+                <label><input type="radio" name="mc2"> C) The teacher is really fun.</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHILE-LISTENING: Part 3 -->
+    <div class="section-box">
+        <h2 class="section-title">4. Dictation: Complete the Gaps</h2>
+        <p class="task-instruction">Fill in the missing words while listening to the audio:</p>
+        
+        <p>
+            "I don't like math very much because I'm not very good with 
+            <input type="text" class="inline-input" style="width: 120px;">. 
+            So the school <input type="text" class="inline-input" style="width: 120px;"> 
+            is my favorite place. I think my school is a great place to 
+            <input type="text" class="inline-input" style="width: 120px;">."
+        </p>
+    </div>
+
+    <!-- POST-LISTENING -->
+    <div class="section-box">
+        <h2 class="section-title">5. Post-Listening: Personal Application</h2>
+        <p class="task-instruction">Answer the questions in complete English sentences about yourself:</p>
+
+        <label><strong>1. What is your favorite school subject and why?</strong></label>
+        <input type="text" placeholder="My favorite subject is... because...">
+
+        <label><strong>2. What is your favorite place in your school?</strong></label>
+        <input type="text" placeholder="My favorite place in my school is...">
+    </div>
+
+    <!-- ANSWER KEY (FOR TEACHERS) -->
+    <details>
+        <summary>🔑 Teacher Answer Key & Script</summary>
+        <div style="margin-top: 15px;">
+            <p><strong>Script:</strong> <em>"Hello, I'm Raphael, and I'm fourteen years old. I study at the big school next to the park. I don't like math very much because I'm not very good with numbers. Also, I don't like music class because we never play rock songs. But I love reading. It makes me happy. So the school library is my favorite place. Also, my favorite class is science. The teacher is really fun. I think my school is a great place to learn."</em></p>
+            
+            <hr>
+            <p><strong>Part 1 (Matching):</strong> 2, 1, 4, 3</p>
+            <p><strong>Part 2 (T/F):</strong> 1. True | 2. False | 3. True | 4. False | 5. True</p>
+            <p><strong>Part 3 (MC):</strong> 1. B | 2. C</p>
+            <p><strong>Part 4 (Gaps):</strong> numbers, library, learn</p>
+        </div>
+    </details>
+</div>
+
+</body>
+</html>
