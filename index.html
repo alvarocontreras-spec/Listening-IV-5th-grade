@@ -167,6 +167,25 @@
             background-color: #0f2c42;
         }
 
+        .btn-download {
+            display: block;
+            width: 100%;
+            background-color: var(--success-color);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .btn-download:hover {
+            background-color: #1b5e20;
+        }
+
         #reporte-container {
             display: none;
             margin-top: 35px;
@@ -222,10 +241,32 @@
             }
         }
 
+        /* CONFIGURACIÓN DE IMPRESIÓN / DESCARGA PDF PARA CLASSROOM */
         @media print {
-            body { background: white; padding: 0; }
-            .container { box-shadow: none; max-width: 100%; }
-            .audio-player, .btn-submit { display: none; }
+            body { 
+                background: white; 
+                padding: 0; 
+                margin: 0;
+            }
+            .container { 
+                box-shadow: none; 
+                max-width: 100%; 
+                padding: 10px;
+            }
+            .audio-player, 
+            .btn-submit, 
+            .btn-download, 
+            #quiz-form, 
+            .section-header,
+            .student-info { 
+                display: none !important; 
+            }
+            #reporte-container { 
+                display: block !important; 
+                border: none; 
+                padding: 0; 
+                margin-top: 0; 
+            }
         }
     </style>
 </head>
@@ -256,14 +297,12 @@
         </div>
     </div>
 
-    <!-- Reproductor de Audio (Conlace Raw de GitHub) -->
+    <!-- Reproductor de Audio -->
     <div class="audio-player">
         <strong>🔊 Reproductor de Audio:</strong> Escucha con atenci&oacute;n el audio para responder las secciones.
         <audio controls preload="auto">
-            <!-- URL directa ejecutable desde GitHub -->
             <source src="https://raw.githubusercontent.com/alvarocontreras-spec/Listening-IV-5th-grade/b4a031083905b4173807f8d361bfe66c111bf0eb/Listening_1_Ingles_5_basico_DIA_Monitoreo2026%20(mp3cut.net).mp3" type="audio/mpeg">
-            <source src="../../assets/audio/Listening_1_Ingles_5_basico_DIA_Monitoreo2026.mp3" type="audio/mpeg">
-            Tu navegador no soporta el elemento de audio.
+            Tu navegador no soporta la reproducci&oacute;n de audio.
         </audio>
     </div>
 
@@ -442,7 +481,7 @@
         <button type="button" class="btn-submit" onclick="generarReporte()">📊 Finalizar y Generar Reporte Final</button>
     </form>
 
-    <!-- REPORTE FINAL DINÁMICO -->
+    <!-- REPORTE FINAL DINÁMICO CON DESCARGA PDF -->
     <div id="reporte-container">
         <div class="score-summary">
             <h2>📋 Reporte Final de Resultados</h2>
@@ -462,6 +501,9 @@
                 <!-- Se llena dinámicamente -->
             </tbody>
         </table>
+
+        <!-- BOTÓN PARA DESCARGAR O IMPRIMIR EN PDF -->
+        <button type="button" class="btn-download" onclick="window.print()">📥 Descargar Reporte en PDF (para Classroom)</button>
     </div>
 </div>
 
